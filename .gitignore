@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# Build output
+frontend/dist/
+
+# Environment
+.env
+*.log
+
+# IDE
+.vscode/
+.idea/
