@@ -5,8 +5,6 @@ export default function Controls({
   onPlay,
   onPause,
   onReset,
-  speed,
-  onSpeedChange,
   currentStep,
   totalSteps,
   disabled,
@@ -31,22 +29,7 @@ export default function Controls({
         ↺
       </button>
 
-      <div className="speed-control">
-        <span>🐢</span>
-        <input
-          type="range"
-          className="speed-slider"
-          min="0.25"
-          max="4"
-          step="0.25"
-          value={speed}
-          onChange={(e) => onSpeedChange(parseFloat(e.target.value))}
-        />
-        <span>🐇</span>
-        <span style={{ minWidth: '2.5rem', textAlign: 'center' }}>
-          {speed}x
-        </span>
-      </div>
+
 
       <div className="step-counter">
         Step {currentStep} / {totalSteps}

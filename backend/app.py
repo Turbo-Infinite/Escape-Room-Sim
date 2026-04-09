@@ -1,7 +1,3 @@
-"""
-Flask API for AI Escape Room Simulator
-Endpoints for maze, sudoku puzzles, and game state management.
-"""
 
 from flask import Flask, jsonify, request
 from flask_cors import CORS
@@ -16,7 +12,6 @@ from game_state import GameState
 app = Flask(__name__)
 CORS(app)
 
-# In-memory game state and puzzle data per session (simple version)
 game = {
     "state": GameState(),
     "maze_data": None,
@@ -24,7 +19,6 @@ game = {
 }
 
 
-# Difficulty presets: maze size + sudoku clue count
 DIFFICULTY_MAP = {
     "easy":   {"maze_size": 15, "sudoku": "easy"},
     "medium": {"maze_size": 21, "sudoku": "medium"},

@@ -1,9 +1,3 @@
-"""
-Maze Generator and Solver
-- Generation: Iterative backtracking (handles large grids without stack overflow)
-- Solving: BFS with step-by-step recording for visualization
-"""
-
 import random
 from collections import deque
 
@@ -15,15 +9,13 @@ def generate_maze(rows=31, cols=31):
       0 = path, 1 = wall
     Start = (1, 1), End = (rows-2, cols-2)
     """
-    # Ensure odd dimensions for proper maze walls
     if rows % 2 == 0:
         rows += 1
     if cols % 2 == 0:
         cols += 1
 
-    maze = [[1] * cols for _ in range(rows)]
+    maze: list[list[int]] = [[1] * cols for _ in range(rows)]
 
-    # Iterative backtracking to avoid recursion limit on large mazes
     stack = [(1, 1)]
     maze[1][1] = 0
 
@@ -35,8 +27,9 @@ def generate_maze(rows=31, cols=31):
         carved = False
         for dr, dc in directions:
             nr, nc = r + dr, c + dc
-            if 0 < nr < rows and 0 < nc < cols and maze[nr][nc] == 1:
-                maze[r + dr // 2][c + dc // 2] = 0  # Remove wall between
+            if (nr > 0 and nr < rows and nc > 0 and nc < cols
+                    and maze[nr][nc] == 1):
+                maze[r + dr // 2][c + dc // 2] = 0 
                 maze[nr][nc] = 0
                 stack.append((nr, nc))
                 carved = True
@@ -92,7 +85,7 @@ def solve_maze_bfs(maze_data):
         current = queue.popleft()
 
         if current == end:
-            # Trace back the solution path
+            
             path = []
             node = end
             while node != start:

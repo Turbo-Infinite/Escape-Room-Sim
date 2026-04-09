@@ -1,11 +1,11 @@
-"""
-Game State Manager
-Tracks puzzle progression: Maze → Key → Sudoku → Escape
-"""
-
-
 class GameState:
     def __init__(self):
+        self.maze_solved = False
+        self.has_key = False
+        self.sudoku_unlocked = False
+        self.sudoku_solved = False
+        self.escaped = False
+        self.current_puzzle = "maze"
         self.reset()
 
     def reset(self):

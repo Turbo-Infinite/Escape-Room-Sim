@@ -1,9 +1,3 @@
-"""
-Sudoku Generator and Solver
-- Generation: Fill diagonal boxes → solve → remove cells
-- Solving: Backtracking with step-by-step recording for visualization
-"""
-
 import random
 import copy
 import time
@@ -16,7 +10,6 @@ def generate_sudoku(difficulty="hard"):
     """
     board = [[0] * 9 for _ in range(9)]
 
-    # Fill the three diagonal 3x3 boxes (independent of each other)
     for box in range(3):
         nums = list(range(1, 10))
         random.shuffle(nums)
@@ -27,11 +20,9 @@ def generate_sudoku(difficulty="hard"):
                 board[r0 + r][c0 + c] = nums[idx]
                 idx += 1
 
-    # Solve the rest to get a complete valid board
     _solve_board(board)
     solution = copy.deepcopy(board)
 
-    # Remove cells based on difficulty
     clue_counts = {"easy": 35, "medium": 28, "hard": 22}
     clues_to_keep = clue_counts.get(difficulty, 22)
     cells_to_remove = 81 - clues_to_keep
@@ -47,7 +38,6 @@ def generate_sudoku(difficulty="hard"):
         puzzle[r][c] = 0
         removed += 1
 
-    # Build locked cells map (True = given, cannot be edited)
     locked = [[puzzle[r][c] != 0 for c in range(9)] for r in range(9)]
 
     return {
@@ -154,16 +144,13 @@ def _find_empty(board):
 
 def _is_valid(board, row, col, num):
     """Check if placing num at (row, col) is valid."""
-    # Check row
     if num in board[row]:
         return False
 
-    # Check column
     for r in range(9):
         if board[r][col] == num:
             return False
 
-    # Check 3x3 box
     box_r, box_c = 3 * (row // 3), 3 * (col // 3)
     for r in range(box_r, box_r + 3):
         for c in range(box_c, box_c + 3):
